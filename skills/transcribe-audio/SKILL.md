@@ -30,8 +30,9 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    `transcribe`; the server enforces it: if the real figure is higher the call
    is refused with `max_charge_exceeded` and nothing is started. Report the
    refused figure and ask; do not raise the ceiling yourself.
-   When `transcribe` is refused for the balance, the included hours or the
-   user's spend limit and the answer has `saved: true`, the job is kept: tell
+   When `transcribe` (or `getQuote`) is refused for the balance, the included
+   hours, the user's spend limit or the file's length and the answer has
+   `saved: true`, the job is kept: tell
    the user to finish it from `finish_url` if one is given, or from their
    transcribe.so library, and do not start a second job. Never call
    `transcribe` again for that media; once the user has finished it, call
@@ -49,6 +50,15 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    and for `.so` the capitalized `Name So` / `Named So`; still list any other
    misspelling you expect. The terms apply to this job only and are fixed
    when it is created.
+   Several files: call `getAccount` once and read
+   `limits.max_concurrent_jobs`, the number of transcriptions the account
+   runs at once. When it is 1, transcribe the files one at a time: call
+   `transcribe` for one file, wait until `waitForTranscription` returns it
+   `completed` or `failed` (not `_timed_out`), then start the next. Do not
+   start uploads in parallel: a `transcribe` for an upload while another job
+   is running is refused (`rate_limited`) and nothing starts. A link started
+   while another job runs waits its turn (`status: "queued"` is success).
+   With a higher number, keep at most that many running.
 3. For short recordings, long-poll with `waitForTranscription` (each call
    covers ~90 s; `_timed_out: true` means still processing; call it again,
    this is the expected loop, not an error). For long recordings, hand the

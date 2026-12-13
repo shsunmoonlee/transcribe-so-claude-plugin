@@ -5,6 +5,16 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.9.4
+
+### Changed
+
+- `transcribe-audio`: several files run one at a time when `getAccount` shows
+  `limits.max_concurrent_jobs` of 1: start one, wait for it to finish, then the next. Parallel
+  uploads were refused while another job ran.
+- `transcribe-audio`: a `saved: true` refusal can also come from the file's length, on `getQuote`
+  as well as `transcribe`.
+
 ## Plugin 1.9.3
 
 ### Changed
