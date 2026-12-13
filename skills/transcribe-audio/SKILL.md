@@ -54,9 +54,9 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    `limits.max_concurrent_jobs`, the number of transcriptions the account
    runs at once. When it is 1, transcribe the files one at a time: call
    `transcribe` for one file, wait until `waitForTranscription` returns it
-   `completed` or `failed` (not `_timed_out`), then start the next. Do not
-   start uploads in parallel: a `transcribe` for an upload while another job
-   is running is refused (`rate_limited`) and nothing starts. A link started
+   `completed` or `failed` (not `_timed_out`), then start the next. When it
+   is 1, do not start uploads in parallel: a `transcribe` for an upload while
+   another job is running is refused (`rate_limited`) and nothing starts. A link started
    while another job runs waits its turn (`status: "queued"` is success).
    With a higher number, keep at most that many running.
 3. For short recordings, long-poll with `waitForTranscription` (each call
