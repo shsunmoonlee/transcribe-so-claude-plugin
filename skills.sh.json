@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Transcribe so",
+      "description": "Install by telling your agent \"Read https://transcribe.so/llms.txt, set up Transcribe so for me, and show me what it can do.\"",
+      "skills": ["transcribe-so"]
+    }
+  ]
+}
