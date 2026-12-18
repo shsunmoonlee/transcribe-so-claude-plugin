@@ -5,6 +5,17 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.9.5
+
+### Changed
+
+- `transcribe-audio`: a first reply after connecting. The agent says in one line what the user can
+  now do, offers exactly three things (one fitted to their work) and offers to start one; a task the
+  user already gave comes first. In Claude Code only, after the first successful result, it asks
+  once whether the user would like to star the plugin on GitHub.
+- Links and install lines use the repository's current name, `shsunmoonlee/transcribe-so-claude-plugin`
+  (`transcribe-agent` stays the marketplace name in `transcribe-so@transcribe-agent`).
+
 ## Plugin 1.9.4
 
 ### Changed

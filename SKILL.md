@@ -14,7 +14,7 @@ pnpm install -g transcribe-so
 ```
 
 npm package: https://www.npmjs.com/package/transcribe-so
-github: https://github.com/shsunmoonlee/transcribe-agent
+github: https://github.com/shsunmoonlee/transcribe-so-claude-plugin
 official website: https://transcribe.so
 
 ---
@@ -246,4 +246,4 @@ transcribe-so subtitles "$ID" --format vtt --preset tiktok-shorts > clip.vtt
 | What can I ask for? | `capabilities` |
 | Local file | `upload <file>` then `run --source upload --upload-id ... --duration ...` |
 
-Also available as a remote MCP server (https://transcribe.so/mcp) and a Claude Code plugin (`/plugin marketplace add shsunmoonlee/transcribe-agent`, then `/plugin install transcribe-so@transcribe-agent`). REST reference: https://transcribe.so/openapi.json and https://transcribe.so/developers/docs.
+Also available as a remote MCP server (https://transcribe.so/mcp) and a Claude Code plugin (`/plugin marketplace add shsunmoonlee/transcribe-so-claude-plugin`, then `/plugin install transcribe-so@transcribe-agent`). REST reference: https://transcribe.so/openapi.json and https://transcribe.so/developers/docs.

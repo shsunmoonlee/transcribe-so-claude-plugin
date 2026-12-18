@@ -37,7 +37,7 @@ free quote comes first.
 ### 1. Agent skill (Claude Code, OpenClaw, any skills.sh-compatible agent)
 
 ```bash
-npx skills add shsunmoonlee/transcribe-agent
+npx skills add shsunmoonlee/transcribe-so-claude-plugin
 ```
 
 This installs [SKILL.md](SKILL.md), which teaches the agent the CLI workflow,
@@ -46,7 +46,7 @@ hard rules, and exit codes.
 ### 2. Claude Code plugin (remote MCP server + skills + /transcribe command)
 
 ```
-/plugin marketplace add shsunmoonlee/transcribe-agent
+/plugin marketplace add shsunmoonlee/transcribe-so-claude-plugin
 /plugin install transcribe-so@transcribe-agent
 ```
 
@@ -102,7 +102,7 @@ plugin connects to the hosted server directly (see
 As a plugin (remote MCP server plus the skills):
 
 ```bash
-codex plugin marketplace add shsunmoonlee/transcribe-agent
+codex plugin marketplace add shsunmoonlee/transcribe-so-claude-plugin
 codex plugin add transcribe-so@transcribe-agent
 ```
 
@@ -151,7 +151,7 @@ entry, so the key itself never lands in a file you commit.
 ### Antigravity CLI
 
 ```bash
-agy plugin install https://github.com/shsunmoonlee/transcribe-agent
+agy plugin install https://github.com/shsunmoonlee/transcribe-so-claude-plugin
 ```
 
 The plugin ships [plugin.json](plugin.json) and [mcp_config.json](mcp_config.json),
@@ -175,7 +175,7 @@ also offer an Authenticate button for the plugin's server
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/shsunmoonlee/transcribe-agent
+gemini extensions install https://github.com/shsunmoonlee/transcribe-so-claude-plugin
 ```
 
 The extension ships [gemini-extension.json](gemini-extension.json), which
@@ -191,7 +191,7 @@ sign in with your transcribe.so account.
 ### OpenClaw and any skills.sh agent
 
 ```bash
-npx skills add shsunmoonlee/transcribe-agent
+npx skills add shsunmoonlee/transcribe-so-claude-plugin
 ```
 
 Same command as entry 1 above: the skill is runtime-agnostic and teaches the
