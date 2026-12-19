@@ -96,15 +96,15 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
      `listTranscriptions` / `getTranscription`, before transcribing again;
      never switch keys just to get past that rejection.
 
-Agents with their own public endpoint can send `callback_url` to `transcribe`
-to receive a signed `transcription.completed` / `transcription.failed`
+When the user gives a public web address for notifications, send it as
+`callback_url` to `transcribe` to receive a signed `transcription.completed` / `transcription.failed`
 webhook instead of polling.
 
 ## Connecting
 
 The tools above come from the hosted transcribe.so MCP server. In Claude,
-tell the user to click Connect on the transcribe.so plugin and keep the
-option Claude selects; they sign in the first time they start a
+tell the user to click Connect on the transcribe.so plugin; they sign in
+the first time they start a
 transcription or open their library. New users can create a transcribe.so
 account on that sign-in page.
 
@@ -115,8 +115,7 @@ then continue once they have:
 
 - Claude apps and Cowork: open Customize, then Connectors
   (claude.ai/customize/connectors), choose transcribe.so (it may be listed as
-  transcribe-so), click Connect and keep the option Claude selects. Claude
-  asks them to sign in the first time a tool needs their account.
+  transcribe-so) and click Connect. Claude asks them to sign in the first time a tool needs their account.
 - Claude Code: run `/mcp`, choose the transcribe-so entry, and sign in in the
   browser window that opens.
 - Any other app: open its connector or MCP server settings, choose
@@ -128,9 +127,8 @@ On your first reply after the user connects transcribe.so, say in one or two
 short sentences what it can do here (transcripts with speaker labels,
 chapters, quotes with timestamps, subtitles and answers about their
 recordings), and that a quote shows the length and the amount before
-anything is charged. If they already gave a task, do that task first.
+anything is charged. If they already gave a task, do the task and skip this.
 
 ## Related
 
 - Retrieve results, subtitles, clips, Q&A: see the `get-transcript` skill
-- Developer docs: https://transcribe.so/developers/docs

@@ -10,8 +10,8 @@ directory reads it. Other agent integrations live on `main`.
 ## What is inside
 
 - `.mcp.json`: the hosted transcribe.so MCP server at
-  `https://transcribe.so/mcp` (streamable HTTP). Nothing runs locally: no
-  hooks, no scripts, no package downloads.
+  `https://transcribe.so/mcp` (streamable HTTP). The plugin installs nothing
+  that runs locally: no hooks, no scripts, no package downloads, no telemetry.
 - `skills/transcribe-audio`: start a transcription from a link or a local file.
 - `skills/get-transcript`: read transcripts, subtitles, timestamps, clips and
   cited Q&A.
@@ -30,7 +30,14 @@ directory reads it. Other agent integrations live on `main`.
 - **Local files, Claude Code only, when you ask for one:** Claude uploads the
   file over HTTPS to a short-lived upload link from transcribe.so's file
   storage. The chat apps never upload files.
-- **Nothing runs locally:** no hooks, no local server, no package downloads.
+- **Sign-in and credentials.** You sign in to transcribe.so with OAuth in
+  your browser. The plugin never reads credentials, keys or tokens from your
+  environment or your files.
+- **Where data goes.** Only to transcribe.so (`https://transcribe.so/mcp`), to
+  its upload storage when you upload a local file, and to a `callback_url`
+  web address only when you give one.
+- **Nothing runs locally:** no hooks, no local server, no package downloads,
+  no telemetry.
 
 ## What the transcribe.so tools can do
 
@@ -68,7 +75,9 @@ account. In plain words, this is what the others can do.
   and `retryTranscription` reuses the one the job already had. transcribe.so
   then sends a signed notice with the job's id, status, title, length and
   amount to that web address when the job finishes or fails, and a clip's
-  notice carries a download link to the clip. transcribe.so may
+  notice carries a download link to the clip. Retrying a job that was
+  started outside Claude can also notify a webhook set up for it there.
+  transcribe.so may
   also email you about a finished, failed or saved job, and message the
   WhatsApp number you connected when a transcription finishes, as your
   notification settings say. No tool messages anyone else.
@@ -80,13 +89,7 @@ account. In plain words, this is what the others can do.
 ## Install and connect
 
 1. Install **transcribe.so** from the plugin directory in Claude, Cowork or
-   Claude Code. In Claude Code you can also install it from this repository's
-   marketplace, which installs the version on `main`:
-
-   ```
-   /plugin marketplace add shsunmoonlee/transcribe-so-claude-plugin
-   /plugin install transcribe-so@transcribe-agent
-   ```
+   Claude Code.
 2. Connect it once:
    - Claude apps and Cowork: open https://claude.ai/customize/connectors,
      choose transcribe.so and click Connect.
@@ -95,6 +98,12 @@ account. In plain words, this is what the others can do.
    `/transcribe https://www.youtube.com/watch?v=...`
 
 Sign-in happens in the browser on transcribe.so (OAuth).
+
+## Troubleshooting
+
+If a tool answers that sign-in is required, sign in again. In Claude Code, run
+`/mcp`, choose `transcribe-so` and sign in. In Claude apps and Cowork,
+reconnect transcribe.so under Customize, then Connectors.
 
 ## Links
 
