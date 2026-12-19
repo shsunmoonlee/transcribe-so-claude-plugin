@@ -16,7 +16,6 @@ directory reads it. Other agent integrations live on `main`.
 - `skills/get-transcript`: read transcripts, subtitles, timestamps, clips and
   cited Q&A.
 - `commands/transcribe.md`: `/transcribe <url-or-file> [what you want back]`.
-- `.claude-plugin/icon.png`: the listing icon.
 
 ## What it runs and sends
 
