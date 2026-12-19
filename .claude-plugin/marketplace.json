@@ -6,14 +6,14 @@
     "url": "https://transcribe.so"
   },
   "metadata": {
-    "description": "transcribe.so Claude plugin: the hosted transcribe.so MCP server plus skills.",
-    "version": "1.8.3"
+    "description": "The transcribe.so Claude plugin, the hosted transcribe.so MCP server plus skills.",
+    "version": "1.9.5"
   },
   "plugins": [
     {
       "name": "transcribe-so",
       "source": "./",
-      "description": "Transcribe audio and video (YouTube, podcasts, uploads) into speaker-labelled transcripts with chapters, cited Q&A, word timings, subtitles, and hosted captioned clips, via the transcribe.so remote MCP server.",
+      "description": "Find who said what and exactly when in a YouTube video, podcast or uploaded recording, with transcripts, speaker labels, chapters, quotes with timestamps and subtitles. Some tools spend from your transcribe.so account (starting a transcription or rendering a clip), one deletes a transcription, some change saved data such as folders, chapters and translations, and two can send a job notice to a web address you give. No tool publishes, shares or changes access. The README lists each tool.",
       "skills": [
         "./skills/transcribe-audio",
         "./skills/get-transcript"
