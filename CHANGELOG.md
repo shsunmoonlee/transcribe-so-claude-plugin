@@ -5,6 +5,15 @@ manifests (1.x, tracking the MCP server version).
 
 Bump the version in every plugin manifest with each release; CI checks it.
 
+## Plugin 1.9.6
+
+### Changed
+
+- `get-transcript`: a truncated transcript or subtitle file is completed through MCP tools
+  (`getTranscriptionResult` segments paging, `getTranscriptionWords`), not `download_url`, which
+  needs a transcribe.so API key. The Claude directory build also drops the GitHub star ask, keeps a
+  short neutral first reply and leaves out REST links.
+
 ## Plugin 1.9.5
 
 ### Changed
