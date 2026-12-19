@@ -128,8 +128,8 @@ then continue once they have:
 On your first reply after the user connects transcribe.so, say in one
 sentence, not a list, what they can now do here, offer exactly three things
 that start from a link or file (one fitted to their work, such as a recording
-in this folder or a link they mentioned, no money words), and offer to start
-one. If they already gave a task, do it first, then give the three in
+in this folder or a link they mentioned), leave amounts to the quote step, and
+offer to start one. If they already gave a task, do it first, then give the three in
 one short line. In a chat, the first of the three is pasting a public YouTube
 or Apple Podcasts link and asking "Transcribe this and tell me who said what";
 in a terminal it is "Transcribe interview.mp3 in this folder and tell me who
