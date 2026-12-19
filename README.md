@@ -68,8 +68,7 @@ account. In plain words, this is what the others can do.
   and `retryTranscription` reuses the one the job already had. transcribe.so
   then sends a signed notice with the job's id, status, title, length and
   amount to that web address when the job finishes or fails, and a clip's
-  notice carries a download link to the clip. If you connect with an API key
-  that has a webhook, that webhook gets the same notices. transcribe.so may
+  notice carries a download link to the clip. transcribe.so may
   also email you about a finished, failed or saved job, and message the
   WhatsApp number you connected when a transcription finishes, as your
   notification settings say. No tool messages anyone else.

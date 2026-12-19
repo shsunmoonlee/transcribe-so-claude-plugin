@@ -1,7 +1,7 @@
 {
   "name": "transcribe-so",
   "displayName": "transcribe.so",
-  "version": "1.9.5",
+  "version": "1.9.6",
   "description": "Find who said what and exactly when in a YouTube video, podcast or recording, with transcripts, chapters, quotes with timestamps and subtitles. Some tools spend from your transcribe.so account, one deletes a transcription, some change saved data and some send a job notice to a web address you give. None publish, share or change access.",
   "author": {
     "name": "transcribe.so",

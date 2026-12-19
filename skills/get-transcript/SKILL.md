@@ -23,10 +23,11 @@ same library everywhere.
   own speaker label, `start_ms`/`end_ms` and a deep-link `url`. Speaker labels
   are recording-local and `null` means unknown; never attribute a `null` line.
 - `getTranscript`: the transcript as one text body (`txt` or `md`), built
-  from every segment; the source is never capped. The inline `content` is cut
-  at this tool's response budget: when `truncated` is true it is a prefix and
-  only `download_url` is complete. Use this for full text, not a windowed
-  `segments` read.
+  from every segment. Use this for full text. The inline `content` is cut at
+  this tool's response budget: when `truncated` is true it is a prefix, and
+  the rest comes from `getTranscriptionResult` with `include: ["segments"]`,
+  paged with `segments_offset` and `segments_limit` until
+  `segments_meta.has_more` is false.
 - `getTranscriptionTimestamps`: paste-ready chapter timestamps (formats:
   youtube, spotify, apple_podcasts, markdown, x, threads, instagram_caption,
   linkedin, plain; variants: standard, highlights, clips, quoted_sections,
@@ -37,7 +38,8 @@ same library everywhere.
   2000/page; check `available`; `no_word_timestamps` means sentence-level
   only). For karaoke captions and overlays, not for reading.
 - `getSubtitles`: SRT / VTT / karaoke VTT / JSON subtitle file (`content`
-  inline up to 60k chars, `download_url` beyond; presets: youtube,
+  inline up to 60k chars; when `truncated` is true, page the rest of the
+  timings with `getTranscriptionWords`; presets: youtube,
   tiktok-shorts, instagram-reels, netflix, podcast, broadcast).
 
 ## Clips
@@ -117,4 +119,3 @@ transcribe.so MCP server is not connected yet: follow the Connecting section of 
 ## Related
 
 - Submit new jobs: see the `transcribe-audio` skill
-- REST shapes: https://transcribe.so/api/v1/openapi.yaml

@@ -98,8 +98,7 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
 
 Agents with their own public endpoint can send `callback_url` to `transcribe`
 to receive a signed `transcription.completed` / `transcription.failed`
-webhook instead of polling (the per-job HMAC secret comes back as
-`callback.secret`).
+webhook instead of polling.
 
 ## Connecting
 
@@ -125,24 +124,13 @@ then continue once they have:
 
 ## First reply after connecting
 
-On your first reply after the user connects transcribe.so, say in one
-sentence, not a list, what they can now do here, offer exactly three things
-that start from a link or file (one fitted to their work, such as a recording
-in this folder or a link they mentioned), leave amounts to the quote step, and
-offer to start one. If they already gave a task, do it first, then give the three in
-one short line. In a chat, the first of the three is pasting a public YouTube
-or Apple Podcasts link and asking "Transcribe this and tell me who said what";
-in a terminal it is "Transcribe interview.mp3 in this folder and tell me who
-said what". Starting one still follows the Flow above (`getQuote` first).
-
-In Claude Code only, after the first successful result in a conversation,
-you may ask once in that conversation whether they would like to star the
-plugin on GitHub (https://github.com/shsunmoonlee/transcribe-so-claude-plugin).
-If they decline or ignore it, do not ask again in that conversation. Never ask
-in any other app.
+On your first reply after the user connects transcribe.so, say in one or two
+short sentences what it can do here (transcripts with speaker labels,
+chapters, quotes with timestamps, subtitles and answers about their
+recordings), and that a quote shows the length and the amount before
+anything is charged. If they already gave a task, do that task first.
 
 ## Related
 
 - Retrieve results, subtitles, clips, Q&A: see the `get-transcript` skill
-- REST equivalent of everything here: https://transcribe.so/api/v1/openapi.yaml
 - Developer docs: https://transcribe.so/developers/docs
