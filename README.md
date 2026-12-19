@@ -33,11 +33,12 @@ directory reads it. Other agent integrations live on `main`.
 - **Sign-in and credentials.** You sign in to transcribe.so with OAuth in
   your browser. The plugin never reads credentials, keys or tokens from your
   environment or your files.
-- **Where data goes.** Only to transcribe.so (`https://transcribe.so/mcp`), to
+- **Where data goes.** From Claude, only to transcribe.so
+  (`https://transcribe.so/mcp`), to
   its upload storage when you upload a local file, and to a `callback_url`
   web address only when you give one.
-- **Nothing runs locally:** no hooks, no local server, no package downloads,
-  no telemetry.
+- **The plugin installs nothing that runs locally:** no hooks, no local
+  server, no package downloads, no telemetry.
 
 ## What the transcribe.so tools can do
 
