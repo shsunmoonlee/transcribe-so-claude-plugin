@@ -1,6 +1,6 @@
 ---
 name: get-transcript
-description: "Retrieve a finished transcription from transcribe.so: chapters, sections, cited Q&A, speaker-labelled timestamped segments, word-level timings, subtitle files (SRT/VTT/karaoke), paste-ready timestamps, hosted captioned MP4 clips, and live cited Q&A over one transcription or the whole library. Use when the user asks for a transcript, subtitles, show notes, quotes, clips, or answers grounded in their recordings."
+description: "Retrieve a finished transcription from transcribe.so: chapters, sections, cited Q&A, speaker-labelled timestamped segments, word-level timings, subtitle files (SRT/VTT/karaoke), paste-ready timestamps, captioned MP4 clip files, and live cited Q&A over one transcription or the whole library. Use when the user asks for a transcript, subtitles, show notes, quotes, clips, or answers grounded in their recordings."
 ---
 
 # Get a transcript and derived artifacts
@@ -51,7 +51,7 @@ same library everywhere.
   does not depend on the output or style. It does not check what the account
   can cover or how many clips are already rendering; `renderClip` enforces
   those when it runs.
-- `renderClip`: hosted clip of a 1-60 s range (up to 180 s where enabled) of
+- `renderClip`: a clip file of a 1-60 s range (up to 180 s where enabled) of
   a completed transcription with word timestamps. `output`: `audiogram`
   (default: MP4 with captions over a generated background), `video` (the
   source video with captions burned in) or `audio` (M4A, no captions).
