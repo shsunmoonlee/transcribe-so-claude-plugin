@@ -9,7 +9,7 @@
     "url": "https://transcribe.so"
   },
   "homepage": "https://transcribe.so/agent",
-  "repository": "https://github.com/shsunmoonlee/transcribe-agent",
+  "repository": "https://github.com/shsunmoonlee/transcribe-so-claude-plugin",
   "license": "MIT",
   "keywords": [
     "transcription",

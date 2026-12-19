@@ -16,7 +16,7 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
   Facebook video posts)
 - `external_url`: a direct http(s) link to an audio or video file
 - `upload`: a local file (shell agents only): call `createUpload` for a presigned PUT URL
-  (15 minute TTL), PUT the bytes, then pass the returned `upload_id` together
+  (15 minute TTL), PUT the bytes, then send the returned `upload_id` together
   with `duration_seconds`
 
 ## Flow
@@ -26,12 +26,12 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    the user's existing transcribe.so account (`retail_usd`, 0 when the account
    already includes it). When `retail_usd` is 0, or within a limit the user
    already gave, go ahead; otherwise tell the user the figure and wait for a
-   go-ahead. Pass the figure the user agreed to as `max_charge_usd` to
+   go-ahead. Send the figure the user agreed to as `max_charge_usd` to
    `transcribe`; the server enforces it: if the real figure is higher the call
    is refused with `max_charge_exceeded` and nothing is started. Report the
    refused figure and ask; do not raise the ceiling yourself.
-   When `transcribe` (or `getQuote`) is refused for the balance, the included
-   hours, the user's spend limit or the file's length and the answer has
+   When `transcribe` (or `getQuote`) is refused because the account is out of
+   funds or included hours, hit the user's spend limit, or the file is too long, and the answer has
    `saved: true`, the job is kept: tell
    the user to finish it from `finish_url` if one is given, or from their
    transcribe.so library, and do not start a second job. Never call
@@ -39,7 +39,7 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    `waitForTranscription` with the `transcription_id`.
 2. Call `transcribe` with the source. It returns `id` immediately; jobs are
    asynchronous. When the recording names people, products or brands that
-   speech recognition tends to misspell, pass `vocabulary`: up to 50
+   speech recognition tends to misspell, send `vocabulary`: up to 50
    `{term, heard_as}` entries, each with 1-5 wrong spellings that the
    transcript replaces with the term (for example
    `{"term": "Postiz", "heard_as": ["Postie's", "Posties", "Postis"]}`). Use it
@@ -60,18 +60,18 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
    while another job runs waits its turn (`status: "queued"` is success).
    With a higher number, keep at most that many running.
 3. For short recordings, long-poll with `waitForTranscription` (each call
-   covers ~90 s; `_timed_out: true` means still processing; call it again,
+   covers about 45 s; `_timed_out: true` means still processing; call it again,
    this is the expected loop, not an error). For long recordings, hand the
    user the dashboard link (https://transcribe.so/transcriptions); they also
    get a completion email.
-4. Retries: pass `idempotency_key`; without one `transcribe` is not idempotent
+4. Retries: send `idempotency_key`; without one `transcribe` is not idempotent
    (check `listTranscriptions` before retrying a timed-out call). Keep the
    SAME key unless one of the NEW-key cases below applies:
    - SAME key: a retry with the same arguments replays the first result.
      After `queue_full` or a server error (neither is stored under the key),
      wait `retry_after` seconds first. If reading the source took longer than
      45 seconds, retry the same key once; if that is refused the same way,
-     stop and tell the user (for `external_url`, pass `duration_seconds` if
+     stop and tell the user (for `external_url`, send `duration_seconds` if
      you know the length). On `not_ready` saying the earlier call is already
      in flight, it is still running and the server ends its preview within
      45 seconds: keep retrying the same key. A `not_ready` saying the earlier
@@ -96,7 +96,7 @@ timestamped transcripts with automatic chapters, sections, and cited Q&A.
      `listTranscriptions` / `getTranscription`, before transcribing again;
      never switch keys just to get past that rejection.
 
-Agents with their own public endpoint can pass `callback_url` to `transcribe`
+Agents with their own public endpoint can send `callback_url` to `transcribe`
 to receive a signed `transcription.completed` / `transcription.failed`
 webhook instead of polling (the per-job HMAC secret comes back as
 `callback.secret`).

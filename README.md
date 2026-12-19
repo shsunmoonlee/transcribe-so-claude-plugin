@@ -347,9 +347,47 @@ there.
 - **Nothing else:** no hooks, no local server, no package downloads and no
   telemetry. Apart from that helper, the skills and the `/transcribe` command
   are Markdown instructions for Claude.
-- Starting a transcription or rendering a clip draws on your transcribe.so
-  account balance. Claude checks the free quote first and asks before it
-  starts anything, unless you already gave it a spending limit.
+- What each tool can change, charge, delete or send is listed in the next
+  section.
+
+## What the transcribe.so tools can do
+
+The plugin connects one MCP server, transcribe.so's own
+(`https://transcribe.so/mcp`). Its tools act only in the transcribe.so account
+you sign in with. Most of them only read your transcripts, folders and
+account. In plain words, this is what the others can do.
+
+- **Pay (spend from your account).** `transcribe` starts a transcription,
+  `retryTranscription` runs a failed one again and `renderClip` makes a
+  captioned clip. They use your plan's included hours or your prepaid
+  transcribe.so balance, as your billing settings allow. Extra usage after
+  the included hours is used only if you turned it on, within the monthly
+  spend limit you set, and a low balance is refilled from your card only if
+  you turned on auto-recharge. `getQuote` and `getClipQuote` show the length
+  and the amount first and charge nothing, and a call that carries
+  `max_charge_usd` is refused before any charge when the amount is higher.
+  These three tools are marked destructive (`destructiveHint`), so Claude
+  apps can ask you before each call.
+- **Delete.** `deleteTranscription` removes a transcription from your library
+  at once, and its transcript, results and stored audio are erased after
+  about 7 days. A delete made through Claude cannot be undone.
+- **Create and change saved data.** `moveTranscriptionToFolder` moves a
+  transcription into or out of a folder. `regeneratePostingChapters` replaces
+  a transcription's saved posting chapters. `requestTranslation` adds a
+  translation and uses your translation allowance, not your balance.
+  `askTranscription` and `askLibrary` save each question and answer and use
+  your daily question allowance. `getQuote` saves an unstarted draft and
+  `createUpload` makes an upload link, and both expire on their own.
+- **Send.** `transcribe` and `renderClip` accept an optional `callback_url`.
+  When one is given, transcribe.so sends a signed notice to that web address
+  when the job finishes or fails, and a clip's notice carries a download link
+  to the clip. When a transcription finishes or fails, transcribe.so may also
+  email you, or message the WhatsApp number you connected, as your
+  notification settings say. No tool messages anyone else.
+- **Publish and change access.** No tool publishes or posts anything, shares
+  a transcript with other people, pays anyone else or changes who can see
+  your recordings or your account. A finished clip comes back as a download
+  link that works for one hour for anyone who has it.
 
 ## Privacy Policy
 

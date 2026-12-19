@@ -14,7 +14,14 @@ Bump the version in every plugin manifest with each release; CI checks it.
   user already gave comes first. In Claude Code only, after the first successful result, it asks
   once whether the user would like to star the plugin on GitHub.
 - Links and install lines use the repository's current name, `shsunmoonlee/transcribe-so-claude-plugin`
-  (`transcribe-agent` stays the marketplace name in `transcribe-so@transcribe-agent`).
+  (`transcribe-agent` stays the marketplace name in `transcribe-so@transcribe-agent`), and every
+  manifest's `repository` points there.
+- README: a "What the transcribe.so tools can do" section says in plain words which tools spend
+  from the account, delete, change saved data or send a notice, and that none publish, share or
+  change access (the Claude directory refused the connector without it). The Claude manifests'
+  description says the same in one line.
+- Skills: `waitForTranscription` waits about 45 s per call (was ~90 s), and arguments are "sent",
+  not "passed".
 
 ## Plugin 1.9.4
 

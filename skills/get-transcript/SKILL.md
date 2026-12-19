@@ -15,7 +15,7 @@ same library everywhere.
   `chapters,sections,qna`; add `segments` (speaker-labelled
   `{start_seconds, end_seconds, speaker, text}`), `acts`, `posting_chapters`,
   or `all`. There is no single full-text field: join segments (or sections).
-- `waitForTranscription`: long-poll a running job (~90 s per call;
+- `waitForTranscription`: long-poll a running job (about 45 s per call;
   `_timed_out: true` = call again).
 - `search`: keyword search over titles and transcript text across the
   user's library; `fetch`: one transcription as plain text.
@@ -42,7 +42,7 @@ same library everywhere.
 
 ## Clips
 
-- `getClipQuote`: preview before rendering. Pass `transcription_id`,
+- `getClipQuote`: preview before rendering. Send `transcription_id`,
   `start_seconds` and `end_seconds`; it renders nothing and writes nothing,
   and returns `charge_usd` (what `renderClip` would use from the user's
   existing transcribe.so account for that range) plus the normalized range and
@@ -55,7 +55,7 @@ same library everywhere.
   a completed transcription with word timestamps. `output`: `audiogram`
   (default: MP4 with captions over a generated background), `video` (the
   source video with captions burned in) or `audio` (M4A, no captions).
-  Video needs the source video: for a link source pass `rights_affirmed:
+  Video needs the source video: for a link source send `rights_affirmed:
   true` only after the user confirms they own the video or may reuse it (else
   `invalid_request` with `error.reason: rights_required`); for an upload, the
   original video must first be added in the web app. `video_unavailable`
@@ -66,11 +66,11 @@ same library everywhere.
   feature_unavailable` before anything is held. A clip always uses the
   account, so first call `getClipQuote` for the same range, tell the user its
   `charge_usd` and wait for a go-ahead, unless it is within a limit the user
-  already gave. Pass the agreed figure as `max_charge_usd`. If the real
+  already gave. Send the agreed figure as `max_charge_usd`. If the real
   figure is higher the call is refused with `max_charge_exceeded` before
   anything is held and nothing is rendered: report the figure and ask; do not
   raise the ceiling yourself.
-  Retries: pass `idempotency_key`; without one `renderClip` is not idempotent
+  Retries: send `idempotency_key`; without one `renderClip` is not idempotent
   (check `getClip` before retrying a timed-out call). Keep the SAME key
   unless the NEW-key case below applies:
   - SAME key: a retry with the same arguments replays the first result. A
@@ -91,7 +91,7 @@ same library everywhere.
     the first call: it may have gone through. Re-send the SAME key with the
     original arguments, or check `getClip`, before rendering again; never
     switch keys just to get past that rejection.
-- `getClip`: pass `wait_seconds` (up to 45) to long-poll; `completed`
+- `getClip`: send `wait_seconds` (up to 45) to long-poll; `completed`
   carries `file_url`, a presigned link valid one hour (call again for a
   fresh one): an MP4 for audiogram or video (also in `mp4_url`) or an M4A
   for audio (`mp4_url` is null then). `srt_url` holds the captions when they
