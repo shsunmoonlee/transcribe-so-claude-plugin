@@ -357,32 +357,39 @@ The plugin connects one MCP server, transcribe.so's own
 you sign in with. Most of them only read your transcripts, folders and
 account. In plain words, this is what the others can do.
 
-- **Pay (spend from your account).** `transcribe` starts a transcription,
-  `retryTranscription` runs a failed one again and `renderClip` makes a
-  captioned clip. They use your plan's included hours or your prepaid
-  transcribe.so balance, as your billing settings allow. Extra usage after
-  the included hours is used only if you turned it on, within the monthly
-  spend limit you set, and a low balance is refilled from your card only if
-  you turned on auto-recharge. `getQuote` and `getClipQuote` show the length
-  and the amount first and charge nothing, and a call that carries
-  `max_charge_usd` is refused before any charge when the amount is higher.
-  These three tools are marked destructive (`destructiveHint`), so Claude
-  apps can ask you before each call.
+- **Pay (spend from your account).** `transcribe` starts a transcription and
+  `retryTranscription` runs a failed one again. They use your plan's included
+  hours or your prepaid transcribe.so balance, and after the included hours
+  they use the balance only if you turned on extra usage, within the monthly
+  spend limit you set. `renderClip` makes a captioned clip and always uses the
+  balance. A low balance is refilled from your card only if you turned on
+  auto-recharge. `getQuote` and `getClipQuote` show the length and the amount
+  first and charge nothing, and a call that carries `max_charge_usd` is
+  refused before any charge when the amount is higher. These three paying
+  tools are marked destructive (`destructiveHint`), so Claude apps can ask you
+  before each call.
 - **Delete.** `deleteTranscription` removes a transcription from your library
   at once, and its transcript, results and stored audio are erased after
   about 7 days. A delete made through Claude cannot be undone.
 - **Create and change saved data.** `moveTranscriptionToFolder` moves a
   transcription into or out of a folder. `regeneratePostingChapters` replaces
   a transcription's saved posting chapters. `requestTranslation` adds a
-  translation and uses your translation allowance, not your balance.
-  `askTranscription` and `askLibrary` save each question and answer and use
-  your daily question allowance. `getQuote` saves an unstarted draft and
-  `createUpload` makes an upload link, and both expire on their own.
-- **Send.** `transcribe` and `renderClip` accept an optional `callback_url`.
-  When one is given, transcribe.so sends a signed notice to that web address
-  when the job finishes or fails, and a clip's notice carries a download link
-  to the clip. When a transcription finishes or fails, transcribe.so may also
-  email you, or message the WhatsApp number you connected, as your
+  translation and uses your translation allowance, not your balance, and
+  `getTranslation` can finish translating that translation's titles and
+  summary. `askTranscription` and `askLibrary` save each question and answer
+  and use your daily question allowance. `getQuote` saves the recording as an
+  unstarted, unbilled draft, and a paid call refused for funds, hours or your
+  spend limit can keep its job the same way so you can finish it on
+  transcribe.so. `createUpload` makes an upload link that expires after about
+  15 minutes.
+- **Send.** `transcribe` and `renderClip` accept an optional `callback_url`,
+  and `retryTranscription` reuses the one the job already had. transcribe.so
+  then sends a signed notice with the job's id, status, title, length and
+  amount to that web address when the job finishes or fails, and a clip's
+  notice carries a download link to the clip. If you connect with an API key
+  that has a webhook, that webhook gets the same notices. transcribe.so may
+  also email you about a finished, failed or saved job, and message the
+  WhatsApp number you connected when a transcription finishes, as your
   notification settings say. No tool messages anyone else.
 - **Publish and change access.** No tool publishes or posts anything, shares
   a transcript with other people, pays anyone else or changes who can see

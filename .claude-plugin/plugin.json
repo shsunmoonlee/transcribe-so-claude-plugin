@@ -3,7 +3,7 @@
   "displayName": "transcribe.so",
   "icon": "./assets/logo-400.png",
   "version": "1.9.5",
-  "description": "Find who said what and exactly when in a YouTube video, podcast or uploaded recording, with transcripts, speaker labels, chapters, quotes with timestamps and subtitles. Some tools spend from your transcribe.so account (starting a transcription or rendering a clip), one deletes a transcription, some change saved data such as folders, chapters and translations, and two can send a job notice to a web address you give. No tool publishes, shares or changes access. The README lists each tool.",
+  "description": "Find who said what and exactly when in a YouTube video, podcast or recording, with transcripts, chapters, quotes with timestamps and subtitles. Some tools spend from your transcribe.so account, one deletes a transcription, some change saved data and some send a job notice to a web address you give. None publish, share or change access.",
   "author": {
     "name": "transcribe.so",
     "email": "support@transcribe.so",
