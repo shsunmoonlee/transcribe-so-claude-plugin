@@ -34,9 +34,9 @@ directory reads it. Other agent integrations live on `main`.
   your browser. The plugin never reads credentials, keys or tokens from your
   environment or your files.
 - **Where data goes.** From Claude, only to transcribe.so
-  (`https://transcribe.so/mcp`), to
-  its upload storage when you upload a local file, and to a `callback_url`
-  web address only when you give one.
+  (`https://transcribe.so/mcp`) and, when you upload a local file, to its
+  upload storage. transcribe.so sends a job notice to a `callback_url` web
+  address only when you give one.
 - **The plugin installs nothing that runs locally:** no hooks, no local
   server, no package downloads, no telemetry.
 
