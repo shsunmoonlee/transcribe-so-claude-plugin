@@ -2,8 +2,8 @@
   "name": "transcribe-so",
   "displayName": "transcribe.so",
   "icon": "./assets/logo-400.png",
-  "version": "1.9.4",
-  "description": "Find who said what and exactly when in a YouTube video, podcast or uploaded recording. Ask for the transcript with speaker labels, chapters, highlights, quotes with the speaker and timestamp, or subtitles, and the hours of work after a recording are done in minutes.",
+  "version": "1.9.5",
+  "description": "Find who said what and exactly when in a YouTube video, podcast or recording, with transcripts, chapters, quotes with timestamps and subtitles. Some tools spend from your transcribe.so account, one deletes a transcription, some change saved data and some send a job notice to a web address you give. None publish, share or change access.",
   "author": {
     "name": "transcribe.so",
     "email": "support@transcribe.so",
@@ -14,7 +14,7 @@
   "supportUrl": "https://transcribe.so/contact",
   "privacyPolicyUrl": "https://transcribe.so/privacy-policy",
   "termsOfServiceUrl": "https://transcribe.so/terms-of-service",
-  "repository": "https://github.com/shsunmoonlee/transcribe-agent",
+  "repository": "https://github.com/shsunmoonlee/transcribe-so-claude-plugin",
   "license": "MIT",
   "keywords": [
     "transcription",

@@ -1,6 +1,6 @@
 {
   "name": "transcribe-so",
-  "version": "1.9.4",
+  "version": "1.9.5",
   "description": "Find who said what and exactly when in a YouTube video, podcast or uploaded recording. Ask for the transcript with speaker labels, chapters, highlights, quotes with the speaker and timestamp, or subtitles, and the hours of work after a recording are done in minutes.",
   "author": {
     "name": "transcribe.so",
@@ -8,7 +8,7 @@
     "url": "https://transcribe.so"
   },
   "homepage": "https://transcribe.so/agent",
-  "repository": "https://github.com/shsunmoonlee/transcribe-agent",
+  "repository": "https://github.com/shsunmoonlee/transcribe-so-claude-plugin",
   "license": "MIT",
   "keywords": [
     "transcription",
